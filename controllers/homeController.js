@@ -42,7 +42,7 @@ export default class HomeController {
   };
 
   getHomePage(response) {
-    this.readAndResponseFile("views/template/ndex.html", response, "text/html");
+    this.readAndResponseFile("views/template/index.html", response, "text/html");
   }
 
   getStyleDefault(response) {
