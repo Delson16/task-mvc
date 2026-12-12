@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import ExceptionHanlder from "../error/exceptionHandler.js";
 
 export default class HomeController {
 
@@ -35,12 +36,13 @@ export default class HomeController {
     });
 
     stream.on("error", (e) => {
-      throw e;
+      let exceptionHandlder = new ExceptionHanlder();
+      exceptionHandlder.responseError(e, response);
     });
   };
 
   getHomePage(response) {
-    this.readAndResponseFile("views/template/index.html", response, "text/html");
+    this.readAndResponseFile("views/template/ndex.html", response, "text/html");
   }
 
   getStyleDefault(response) {
