@@ -25,61 +25,34 @@ export default class HomeController {
 
   }
 
-  getHomePage(response) {
-
-    let stream = fs.createReadStream("views/template/index.html");
+  readAndResponseFile(filename, response, contentType) {
+    let stream = fs.createReadStream(filename);
 
     stream.once("readable", () => {
-      response.setHeader("Content-type", "text/html");
+      response.setHeader("Content-type", contentType);
       response.writeHead(200);
       stream.pipe(response);
     });
 
     stream.on("error", (e) => {
-      throw new e;
+      throw e;
     });
+  };
+
+  getHomePage(response) {
+    this.readAndResponseFile("views/template/index.html", response, "text/html");
   }
 
   getStyleDefault(response) {
-    let stream = fs.createReadStream("views/static/css/style.css");
-
-    stream.once("readable", () => {
-      response.setHeader("Content-type", "text/css");
-      response.writeHead(200);
-      stream.pipe(response);
-    });
-
-    stream.on("error", (e) => {
-      throw new e;
-    })
-  };
+    this.readAndResponseFile("views/static/css/style.css", response, "text/css");
+  }
 
   getPngLinkedin(response) {
-    let stream = fs.createReadStream("views/static/img/linkedin.png");
-
-    stream.once("readable", () => {
-      response.setHeader("Content-type", "image/png");
-      response.writeHead(200);
-      stream.pipe(response);
-    });
-
-    stream.on("error", (e) => {
-      throw e;
-    });
+    this.readAndResponseFile("views/static/img/linkedin.png", response, "image/png");
   }
 
   getPngGit(response) {
-    let stream = fs.createReadStream("views/static/img/git.png");
-
-    stream.once("readable", () => {
-      response.setHeader("Content-type", "image/png");
-      response.writeHead(200);
-      stream.pipe(response);
-    });
-
-    stream.on("error", (e) => {
-      throw e;
-    });
+    this.readAndResponseFile("views/static/img/git.png", response, "image/png");
   }
 
 }
