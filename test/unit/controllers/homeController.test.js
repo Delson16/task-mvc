@@ -1,10 +1,10 @@
 import { describe, it, mock } from "node:test";
 import assert from "node:assert/strict";
-import HomeController from "../../src/controllers/homeController.js";
+import HomeController from "../../../src/controllers/homeController.js";
 // Trata-se de um stream duplex que recebe dados em um lado e retorna em outro. Util em testes para evitar o uso de arquivos reais
 import { PassThrough } from "node:stream";
 
-// para excutar todos os testes rode: node --test test/**/*.test.js 
+// para excutar todos os testes rode: node --test 'test/**/*.test.js' 
 // caso queira um epecifico é só dar o caminho
 
 describe("HomeController", () => {

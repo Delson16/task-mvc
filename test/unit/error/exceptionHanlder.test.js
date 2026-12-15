@@ -1,7 +1,7 @@
 import { mock, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import NotFoundContent from "../../src/error/notFoundContent.js";
-import ExceptionHanlder from "../../src/error/exceptionHandler.js";
+import NotFoundContent from "../../../src/error/notFoundContent.js";
+import ExceptionHanlder from "../../../src/error/exceptionHandler.js";
 
 describe("ExceptionHanlder - responseError", () => {
 
