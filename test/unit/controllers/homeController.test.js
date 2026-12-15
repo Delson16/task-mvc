@@ -24,7 +24,7 @@ describe("HomeController", () => {
         const spy = mock.method(controller, route.method, () => { });
         const response = {};
 
-        const result = controller.searchEndpoint({ url: route.url }, response);
+        const result = controller.searchEndpoint({ url: route.url, method: "GET" }, response);
 
         assert.equal(result, true);
         assert.equal(spy.mock.callCount(), 1);

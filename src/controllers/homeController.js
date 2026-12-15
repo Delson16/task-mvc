@@ -10,21 +10,20 @@ export default class HomeController {
 
   searchEndpoint(request, response) {
 
-    switch (request.url) {
-      case "/":
-        this.getHomePage(response);
-        return true;
-      case "/css/style.css":
-        this.getStyleDefault(response);
-        return true;
-      case "/img/linkedin.png":
-        this.getPngLinkedin(response);
-        return true;
-      case "/img/git.png":
-        this.getPngGit(response);
-        return true;
-      default:
-        return false;
+    if (request.url === "/" && request.method === "GET") {
+      this.getHomePage(response);
+      return true;
+    } else if (request.url === "/css/style.css" && request.method === "GET") {
+      this.getStyleDefault(response);
+      return true;
+    } else if (request.url === "/img/linkedin.png" && request.method === "GET") {
+      this.getPngLinkedin(response);
+      return true;
+    } else if (request.url === "/img/git.png" && request.method === "GET") {
+      this.getPngGit(response);
+      return true;
+    } else {
+      return false;
     }
 
   }

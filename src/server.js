@@ -17,6 +17,7 @@ console.log("Servidor ouvindo na porta: ", port);
 server.on("request", (request, response) => {
 
   console.log(request.url);
+  console.log(request.method);
 
   try {
     let findEndpoint = false;
