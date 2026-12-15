@@ -13,7 +13,8 @@ export default class ExceptionHanlder {
     } else {
       response.setHeader("Content-type", "text/plain; charset=UTF-8");
       response.writeHead(500);
-      response.end("Internal server error");
+      response.end("Internal server error: " + error.message);
     }
   }
 }
+

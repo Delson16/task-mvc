@@ -3,7 +3,10 @@ import ExceptionHanlder from "../error/exceptionHandler.js";
 
 export default class HomeController {
 
-  constructor() { }
+  constructor() {
+    this.exceptionHandlder = new ExceptionHanlder();
+    this.fs = fs;
+  }
 
   searchEndpoint(request, response) {
 
@@ -27,7 +30,7 @@ export default class HomeController {
   }
 
   readAndResponseFile(filename, response, contentType) {
-    let stream = fs.createReadStream(filename);
+    let stream = this.fs.createReadStream(filename);
 
     stream.once("readable", () => {
       response.setHeader("Content-type", contentType);
@@ -36,25 +39,24 @@ export default class HomeController {
     });
 
     stream.on("error", (e) => {
-      let exceptionHandlder = new ExceptionHanlder();
-      exceptionHandlder.responseError(e, response);
+      this.exceptionHandlder.responseError(e, response);
     });
   };
 
   getHomePage(response) {
-    this.readAndResponseFile("views/template/index.html", response, "text/html");
+    this.readAndResponseFile("src/views/template/index.html", response, "text/html");
   }
 
   getStyleDefault(response) {
-    this.readAndResponseFile("views/static/css/style.css", response, "text/css");
+    this.readAndResponseFile("src/views/static/css/style.css", response, "text/css");
   }
 
   getPngLinkedin(response) {
-    this.readAndResponseFile("views/static/img/linkedin.png", response, "image/png");
+    this.readAndResponseFile("src/views/static/img/linkedin.png", response, "image/png");
   }
 
   getPngGit(response) {
-    this.readAndResponseFile("views/static/img/git.png", response, "image/png");
+    this.readAndResponseFile("src/views/static/img/git.png", response, "image/png");
   }
 
 }
