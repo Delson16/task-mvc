@@ -2,10 +2,11 @@ import http from "node:http";
 import HomeController from "./controllers/homeController.js";
 import ExceptionHandler from "./error/exceptionHandler.js";
 import NotFoundContent from "./error/notFoundContent.js";
+import UserController from "./controllers/userController.js";
 
-const routes = [];
 const home = new HomeController();
-routes.push(home);
+const user = new UserController();
+const controllers = [home, user];
 
 const server = http.createServer();
 const port = 3000;
@@ -22,7 +23,7 @@ server.on("request", (request, response) => {
   try {
     let findEndpoint = false;
 
-    for (let controller of routes) {
+    for (let controller of controllers) {
       if (controller.searchEndpoint(request, response) !== false) {
         findEndpoint = true;
       };

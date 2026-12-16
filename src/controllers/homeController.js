@@ -1,25 +1,25 @@
-import fs from "node:fs";
-import ExceptionHanlder from "../error/exceptionHandler.js";
+import AbstractController from "./abstractController.js";
 
-export default class HomeController {
+export default class HomeController extends AbstractController {
 
   constructor() {
-    this.exceptionHandlder = new ExceptionHanlder();
-    this.fs = fs;
+    super();
   }
 
   searchEndpoint(request, response) {
 
+    // Implementar regex para conseguir pegar as urls terminadas em css/styele para as demais página conseguir o mesmo estilo
+
     if (request.url === "/" && request.method === "GET") {
       this.getHomePage(response);
       return true;
-    } else if (request.url === "/css/style.css" && request.method === "GET") {
+    } else if (request.url.search(/\/css\/style.css$/) !== -1 && request.method === "GET") {
       this.getStyleDefault(response);
       return true;
-    } else if (request.url === "/img/linkedin.png" && request.method === "GET") {
+    } else if (request.url.search(/\/img\/linkedin.png$/) !== -1 && request.method === "GET") {
       this.getPngLinkedin(response);
       return true;
-    } else if (request.url === "/img/git.png" && request.method === "GET") {
+    } else if (request.url.search(/\/img\/git.png$/) !== -1 && request.method === "GET") {
       this.getPngGit(response);
       return true;
     } else {
@@ -27,20 +27,6 @@ export default class HomeController {
     }
 
   }
-
-  readAndResponseFile(filename, response, contentType) {
-    let stream = this.fs.createReadStream(filename);
-
-    stream.once("readable", () => {
-      response.setHeader("Content-type", contentType);
-      response.writeHead(200);
-      stream.pipe(response);
-    });
-
-    stream.on("error", (e) => {
-      this.exceptionHandlder.responseError(e, response);
-    });
-  };
 
   getHomePage(response) {
     this.readAndResponseFile("src/views/template/index.html", response, "text/html");
