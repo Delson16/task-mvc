@@ -1,55 +1,28 @@
 import test from "node:test";
 import assert from "node:assert";
 
-const urlBase = "http:localhost:3000/";
+const urlBase = "http:localhost:3000";
 
+const requests = [
+  { domain: "/", contentType: "text/html" },
+  { domain: "/css/style.css", contentType: "text/css" },
+  { domain: "/img/linkedin.png", contentType: "image/png" },
+  { domain: "/img/git.png", contentType: "image/png" },
+  { domain: "/img/openEye.png", contentType: "image/png" },
+  { domain: "/img/closeEye.png", contentType: "image/png" }
+];
 
-test("Deve retornar status 200 ok com html no corpo da resposta para o domínio '/'", async () => {
+for (let request of requests) {
 
-  let response = await fetch(urlBase);
-  let body = await response.text();
+  test(`Deve retornar o status 200 ok com um ${request.contentType.split("/").pop()} no body para o domínio ${request.domain}`, async () => {
 
-  assert(response.ok);
-  assert(body.length > 0);
-  assert(response.headers.get("Content-type"), "text/css");
-});
+    let response = await fetch(urlBase + request.domain);
+    let body = await response.text();
 
-test("Deve retornar status 200 ok com css no corpo da resposta para o domínio /css/style.css", async () => {
+    assert(response.ok);
+    assert(body.length > 0);
+    assert(response.headers.get("Content-type"), request.contentType);
 
-  let response = await fetch(urlBase + "css/style.css");
-  let body = await response.text();
+  });
 
-  assert(response.ok);
-  assert(body.length > 0);
-  assert.equal(response.headers.get("Content-type"), "text/css");
-
-});
-
-test("Deve retornar status 200 ok com uma png no corpo da reposta para o domímnio /img/linkedin.png", async () => {
-
-  let response = await fetch(urlBase + "img/linkedin.png");
-  let body = await response.bytes();
-
-  assert(response.ok);
-  assert(body.length > 0);
-  assert.equal(response.headers.get("Content-type"), "image/png");
-
-});
-
-test("Deve retornar status 200 ok com uma png no corpo da reposta para o domímnio /img/git.png", async () => {
-
-  let response = await fetch(urlBase + "img/git.png");
-  let body = await response.bytes();
-
-  assert(response.ok);
-  assert(body.length > 0);
-  assert.equal(response.headers.get("Content-type"), "image/png");
-
-});
-
-
-
-
-
-
-
+}

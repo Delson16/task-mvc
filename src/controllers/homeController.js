@@ -8,8 +8,6 @@ export default class HomeController extends AbstractController {
 
   searchEndpoint(request, response) {
 
-    // Implementar regex para conseguir pegar as urls terminadas em css/styele para as demais página conseguir o mesmo estilo
-
     if (request.url === "/" && request.method === "GET") {
       this.getHomePage(response);
       return true;
@@ -21,6 +19,15 @@ export default class HomeController extends AbstractController {
       return true;
     } else if (request.url.search(/\/img\/git.png$/) !== -1 && request.method === "GET") {
       this.getPngGit(response);
+      return true;
+    } else if (request.url.search(/\/js\/main.js$/) !== -1 && request.method === "GET") {
+      this.getJsDefault(response);
+      return true;
+    } else if (request.url.search(/\/img\/openEye.png$/) !== -1 && request.method === "GET") {
+      this.getPngOpenEye(response);
+      return true;
+    } else if (request.url.search(/\/img\/closeEye.png$/) !== -1 && request.method === "GET") {
+      this.getPngCloseEye(response);
       return true;
     } else {
       return false;
@@ -42,6 +49,18 @@ export default class HomeController extends AbstractController {
 
   getPngGit(response) {
     this.readAndResponseFile("src/views/static/img/git.png", response, "image/png");
+  }
+
+  getJsDefault(response) {
+    this.readAndResponseFile("src/views/static/js/main.js", response, "text/javascript");
+  }
+
+  getPngOpenEye(response) {
+    this.readAndResponseFile("src/views/static/img/openEye.png", response, "image/png");
+  }
+
+  getPngCloseEye(response) {
+    this.readAndResponseFile("src/views/static/img/closeEye.png", response, "image/png");
   }
 
 }

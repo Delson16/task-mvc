@@ -93,3 +93,55 @@ footer {
   scale: 1.1;
   transition: ease .4s;
 }
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-size: .9em;
+}
+
+form input {
+  background-color: transparent;
+  border: solid 1px var(--text-primary);
+  border-radius: 4px;
+  padding: 5px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+form input:focus {
+  border-color: var(--accent-color);
+  outline: none;
+}
+
+form input[type="submit"] {
+  margin-top: 20px;
+}
+
+.passwordDiv {
+  display: flex;
+  height: 30px;
+}
+
+.passwordDiv input:focus+.eyeBox {
+  border-color: var(--accent-color);
+}
+
+.passwordDiv input {
+  border-radius: 4px 0px 0px 4px;
+  height: 100%;
+  border-right: 0px;
+}
+
+.eyeBox {
+  border: solid var(--text-primary) 1px;
+  border-radius: 0px 4px 4px 0px;
+  border-left: 0px;
+}
+
+.passwordDiv img {
+  height: 100%;
+}

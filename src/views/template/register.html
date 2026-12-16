@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
   <link href="css/style.css" rel="stylesheet">
+  <script src="js/main.js" defer>
+  </script>
 </head>
 
 <body>
@@ -19,16 +21,20 @@
     <div class="content">
       <h2>Registre sua conta</h2>
 
-      <form>
-        <label for="name">Seu nome:</label>
+      <form method="POST" action="/user/register">
+        <label for="name">Nome</label>
         <input type="text" name="name">
-        <label for="email">Seu e-mail:</label>
+        <label for="email">E-mail</label>
         <input type="email" name="email">
-        <label for="password">Sua senha:</label>
+        <label for="password">Senha</label>
         <div class="passwordDiv">
-          <input type="password" name="password">
-          <img src="" alt="olho">
+          <input type="password" name="password" id="inputPassword">
+          <div class="eyeBox">
+            <img src="img/closeEye.png" alt="olho" id="eyePassword">
+          </div>
         </div>
+
+        <input type="submit" name="submit" value="Cadastrar-se" class="btn-default">
       </form>
 
     </div>
